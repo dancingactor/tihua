@@ -80,21 +80,25 @@ export class PaintingView {
     for (const key of keys) {
       const r = this.regionPx(key);
       const big = key === 'all';
-      const size = Math.max(r.w, r.h);
-      const n = big ? 9 : Math.max(2, Math.round(Math.max(r.w / r.h, r.h / r.w) * 1.5));
-      for (let i = 0; i < n; i++) {
-        const along = (i + 0.5) / n;
-        const horiz = r.w >= r.h;
+      // 以格狀排列的墨點覆蓋區域，墨暈只稍微溢出邊界
+      const cell = big ? Math.max(r.w, r.h) / 4 : Math.max(24, Math.min(r.w, r.h) * 0.6);
+      const cols = Math.max(1, Math.ceil(r.w / cell));
+      const rows = Math.max(1, Math.ceil(r.h / cell));
+      const order = [];
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) order.push([i, j]);
+      // 由中心向外暈開
+      order.sort((a, b) => Math.hypot(a[0] - (cols - 1) / 2, a[1] - (rows - 1) / 2) - Math.hypot(b[0] - (cols - 1) / 2, b[1] - (rows - 1) / 2));
+      order.forEach(([i, j], k) => {
         this.blots.push({
-          x: r.x + (horiz ? along * r.w : r.w * (0.3 + Math.random() * 0.4)),
-          y: r.y + (horiz ? r.h * (0.3 + Math.random() * 0.4) : along * r.h),
+          x: r.x + ((i + 0.5) / cols) * r.w + (Math.random() - 0.5) * cell * 0.2,
+          y: r.y + ((j + 0.5) / rows) * r.h + (Math.random() - 0.5) * cell * 0.2,
           r: 2,
-          maxR: (big ? size * 0.32 : Math.min(r.w, r.h) * 0.85 + size / n * 0.6) * (0.9 + Math.random() * 0.3),
-          born: this.t + i * (big ? 0.25 : 0.18) + Math.random() * 0.2,
-          life: big ? 5 : 3.6,
-          depth: 0,
+          maxR: Math.max(r.w / cols, r.h / rows) * 0.78 * (0.95 + Math.random() * 0.15),
+          born: this.t + k * (big ? 0.12 : 0.15) + Math.random() * 0.15,
+          life: big ? 4.5 : 3.6,
+          depth: 1,
         });
-      }
+      });
     }
   }
 

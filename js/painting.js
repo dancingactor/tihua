@@ -52,9 +52,21 @@ export function makeFaint(src) {
   ctx.drawImage(src, 0, 0);
   const img = ctx.getImageData(0, 0, c.width, c.height);
   const d = img.data;
+  // 以亮度第 85 百分位當作紙／絹的底色，讓深色絹本也能淡成留白
+  const hist = new Uint32Array(256);
+  for (let i = 0; i < d.length; i += 4) hist[Math.round(0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2])]++;
+  let acc = 0;
+  let paper = 255;
+  for (let v = 0; v < 256; v++) {
+    acc += hist[v];
+    if (acc >= (d.length / 4) * 0.85) {
+      paper = Math.max(80, v);
+      break;
+    }
+  }
   for (let i = 0; i < d.length; i += 4) {
     const lum = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2];
-    const ink = Math.max(0, 1 - lum / 215); // 0 = 紙, 1 = 濃墨
+    const ink = Math.max(0, 1 - lum / paper); // 0 = 紙, 1 = 濃墨
     const k = Math.pow(ink, 0.9) * 0.32;
     d[i] = 238 - 200 * k;
     d[i + 1] = 231 - 200 * k;

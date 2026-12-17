@@ -9,7 +9,7 @@ export const POEM = [
       { key: 'pine', label: '松', start: 2, len: 1 },
     ],
     gesture: 'pressDown',
-    reveal: ['mountain', 'cloud', 'pine'],
+    reveal: ['cloud', 'pine'],
   },
   {
     text: '對語幽人夜閣凉',

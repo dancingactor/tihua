@@ -539,7 +539,7 @@ setup().then(() => {
   const demo = new URLSearchParams(location.search).get('demo');
   if (demo === null) return;
   begin(false).then(() => {
-    const n = Math.min(4, +demo || 4);
+    const n = demo === '' ? 4 : Math.min(4, +demo);
     mouse.movedAt = performance.now();
     ['pressDown', 'victory', 'point', 'sweep'].slice(0, n).forEach((g, i) =>
       setTimeout(() => pendingKeyGestures.push(g), 500 + i * 4200));
