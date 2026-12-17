@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>題畫・雲低松暗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+</head>
+<body>
+  <div id="stage"></div>
+
+  <!-- 左：引導 -->
+  <aside id="guide">
+    <div class="guide-step" id="guide-step"></div>
+    <div class="guide-icon" id="guide-icon">✋</div>
+    <div class="guide-name" id="guide-name"></div>
+    <div class="guide-how" id="guide-how"></div>
+    <div class="guide-why" id="guide-why"></div>
+    <div class="dwell" id="dwell"><span>或將手停在圈中</span></div>
+    <div class="guide-words" id="guide-words"></div>
+  </aside>
+
+  <!-- 右：題跋（詩句直書） -->
+  <section id="poem">
+    <div id="poem-cols"></div>
+    <div id="seal" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <defs>
+          <filter id="rough">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
+            <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -0.55" />
+            <feComposite in="SourceGraphic" operator="in" />
+          </filter>
+        </defs>
+        <g filter="url(#rough)">
+          <rect x="3" y="3" width="94" height="94" rx="5" fill="#b22a1e" />
+          <rect x="8" y="8" width="84" height="84" rx="3" fill="none" stroke="#f3e6cf" stroke-width="2" />
+          <g fill="#f3e6cf" font-family="'LXGW WenKai TC','Noto Serif TC',serif" font-size="38" text-anchor="middle">
+            <text id="seal-1" x="71" y="47"></text>
+            <text id="seal-2" x="71" y="86"></text>
+            <text id="seal-3" x="29" y="47"></text>
+            <text id="seal-4" x="29" y="86"></text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div id="label">
+    <b>明　唐寅《山水》軸</b>　清高宗御題（庚寅，1770）<br />
+    國立故宮博物院藏　故畫002171　<span id="label-src"></span>
+  </div>
+
+  <div id="toast"></div>
+
+  <canvas id="preview" width="320" height="180"></canvas>
+
+  <div id="start">
+    <div class="start-card">
+      <h1>雲低松暗</h1>
+      <p class="sub">題畫詩互動展品｜以手題詩，與畫對語</p>
+      <p class="poem-line">雲低松暗影蒼蒼　對語幽人夜閣凉<br />抱膝奚僮權假寐　黑甜鄉裡趣偏長</p>
+      <button id="btn-camera">開始（啟用相機）</button>
+      <button id="btn-mouse" class="ghost">無相機・滑鼠測試模式</button>
+      <p class="status" id="status"></p>
+      <p class="keys">按鍵：D 相機預覽・E 區域校正・R 重置・1–4 模擬題詩手勢・按住 F 模擬握拳・滑鼠點擊＝捏合</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
